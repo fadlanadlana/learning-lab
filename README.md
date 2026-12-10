@@ -1,10 +1,7 @@
 # learning-lab
 
-Latihan pribadi **data analysis** lintas alat: SQL, spreadsheets, data cleaning & prep,
-programming & stats, BI & visualisasi, dan AI-assisted workflow — dari pemula sampai mahir.
+Dokumentasu Latihan pribadi dari pemula sampai mahir.
 
-Aturannya sederhana: setiap set latihan punya **penilai otomatis**, jadi saya tahu salah/benar
-tanpa perlu tutor.
 
 Repo: <https://github.com/fadlanadlana/learning-lab>
 
