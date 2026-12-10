@@ -1,8 +1,10 @@
 # learning-lab
 
-Latihan pribadi lintas tools data: **spreadsheet, Excel, SQL, Python** — dari pemula sampai expert.
-Aturannya sederhana: setiap level punya file latihan yang menilai jawaban sendiri, jadi saya tahu
-salah/benar tanpa perlu tutor.
+Latihan pribadi **data analysis** lintas alat: SQL, spreadsheets, data cleaning & prep,
+programming & stats, BI & visualisasi, dan AI-assisted workflow — dari pemula sampai mahir.
+
+Aturannya sederhana: setiap set latihan punya **penilai otomatis**, jadi saya tahu salah/benar
+tanpa perlu tutor.
 
 Repo: <https://github.com/fadlanadlana/learning-lab>
 
@@ -10,43 +12,50 @@ Repo: <https://github.com/fadlanadlana/learning-lab>
 
 ```
 learning-lab/
-├── excel/                  # latihan khusus Microsoft Excel (PivotTable, Power Query, VBA, fungsi Excel-only)
-├── spreadsheet/            # rumus & analisis spreadsheet (Excel, Google Sheets, LibreOffice)
-│   ├── level-1/            # pemula   : 1 workbook, 16 tugas
-│   ├── level-2/            # menengah : 3 workbook tema marketing, 14 tugas/file
-│   ├── level-3/            # mahir    : 2 workbook (dashboard PivotTable, pembersihan data)
-│   └── selesai/            # salinan hasil pengerjaan (bukti lulus)
-├── sql/
-│   └── level-1/            # 12 soal; latihan/ (soal.md + jawaban.sql) + pendukung/ (cek_jawaban.py, data/)
-└── python/
-    └── level-1/            # 12 soal + cek_jawaban.py + data/*.csv
+└── data-analysis/
+    ├── sql/                          # query, join, agregasi, CTE, window function
+    │   ├── level-1/                  # SELECT, WHERE, GROUP BY — 5 paket x 12 soal
+    │   └── level-2/                  # subquery, CTE, JOIN bertingkat, window — 3 paket x 12 soal
+    ├── spreadsheets/                 # rumus & analisis spreadsheet (Excel/Sheets/LibreOffice)
+    │   ├── level-1/                  # pemula   : 1 workbook, 16 tugas
+    │   ├── level-2/                  # menengah : 3 workbook tema marketing, 14 tugas/file
+    │   ├── level-3/                  # mahir    : dashboard PivotTable + pembersihan data
+    │   └── selesai/                  # salinan hasil pengerjaan (bukti lulus)
+    ├── data-cleaning-prep/           # membersihkan data kotor sebelum dianalisis
+    │   └── level-1/                  # 5 dataset x ~2.500 baris + checklist 37 item
+    ├── programming-and-stats/        # Python untuk data + statistik dasar
+    │   ├── level-1/                  # 12 fungsi Python (stdlib, tanpa pandas)
+    │   └── stats/                    # statistik dasar untuk analisis
+    ├── bi-visualization/             # Power BI / Tableau / Looker Studio, chart & dashboard
+    └── ai-assisted-workflows/        # memakai AI untuk eksplorasi data, drafting query, troubleshooting
 ```
 
-`excel/` dan `spreadsheet/` sengaja dipisah:
+## Enam jalur latihan
 
-- **spreadsheet/** — yang dilatih adalah *cara berpikir dan rumusnya* (SUM, SUMIF, IF, referensi absolut).
-  File `.xlsx` di sini harus jalan apa adanya di Excel, Google Sheets, maupun LibreOffice.
-- **excel/** — yang dilatih adalah *fitur yang hanya ada di Excel*: PivotTable, Power Query, Power Pivot/DAX,
-  VBA, dynamic array, XLOOKUP/LET/LAMBDA. Kalau ilmunya pindah ke aplikasi lain, isinya tidak berlaku.
+| # | Jalur | Fokus | Status |
+|---:|---|---|---|
+| 1 | **sql/** | Querying, join, agregasi, CTE, window function | level-1 ✅ · level-2 🟡 |
+| 2 | **spreadsheets/** | Eksplorasi cepat, PivotTable, lookup, persiapan data | level-1–3 ✅ |
+| 3 | **data-cleaning-prep/** | Missing values, duplikat, outlier, format berantakan | dataset siap, belum dikerjakan |
+| 4 | **programming-and-stats/** | Python/pandas untuk analisis & otomasi + statistik dasar | level-1 ⬜ · stats ⬜ |
+| 5 | **bi-visualization/** | Chart jelas & dashboard interaktif | ⬜ belum ada materi |
+| 6 | **ai-assisted-workflows/** | AI untuk mempercepat eksplorasi & troubleshooting | ⬜ belum ada materi |
 
 ## Level
 
-| Level | Nama | Fokus | Status |
-|---|---|---|---|
-| 1 | Pemula | rumus dasar, referensi absolut, IF, format angka | spreadsheet: tersedia |
-| 2 | Menengah | SUMIFS bertingkat, lookup (VLOOKUP/XLOOKUP/INDEX-MATCH), teks, tanggal | spreadsheet: tersedia (3 file tema marketing) |
-| 3 | Mahir | PivotTable, Power Query, SUMPRODUCT, kualitas data | spreadsheet: tersedia (2 file) |
-| 4 | Expert | VBA/Apps Script, DAX, otomasi end-to-end, model keuangan | belum |
-
-| Jalur | Level 1 | Cara menilai |
+| Level | Nama | Fokus |
 |---|---|---|
-| sql | tersedia (12 soal) | `python3 pendukung/cek_jawaban.py` — query dijalankan di SQLite, hasil dibandingkan dengan kunci |
-| python | tersedia (12 soal) | `python3 cek_jawaban.py` — fungsimu dipanggil, hasil dibandingkan dengan kunci |
+| 1 | Pemula | rumus dasar, query dasar, referensi absolut, IF, format angka |
+| 2 | Menengah | SUMIFS bertingkat, lookup, teks, tanggal, subquery, CTE |
+| 3 | Mahir | PivotTable, Power Query, SUMPRODUCT, JOIN bertingkat, kualitas data |
+| 4 | Expert | window function, VBA/Apps Script, DAX, otomasi end-to-end, model analisis |
 
-Ketiga jalur memakai dataset yang sama (penjualan, kampanye iklan, lead), jadi satu angka bisa
-dikerjakan dengan SUMIFS di spreadsheet, GROUP BY di SQL, dan dict comprehension di Python.
+Dataset bersama: `penjualan`, `kampanye_iklan`, dan `lead` dipakai di beberapa jalur, jadi satu angka
+bisa dikerjakan dengan SUMIFS di spreadsheet, `GROUP BY` di SQL, dan dict comprehension di Python.
 
 ## Cara memakai file latihan
+
+### Workbook spreadsheet
 
 1. Buka file `.xlsx` di aplikasi spreadsheet (Excel di PC, atau Google Sheets kalau di HP).
 2. Baca sheet **1_Brief** — masalah, tujuan, aturan, kriteria lulus.
@@ -54,4 +63,27 @@ dikerjakan dengan SUMIFS di spreadsheet, GROUP BY di SQL, dan dict comprehension
 4. Cek sheet **3_Validasi** — status BENAR/SALAH per tugas plus skor otomatis.
 5. Ulangi sampai lulus, commit, push, baru naik level.
 
+### Soal SQL
+
+```
+cd data-analysis/sql/level-1
+python pendukung/cek_jawaban.py                       # nilai paket utama
+python paket-1/pendukung/cek_jawaban.py --detail 8    # lihat detail yang salah
+```
+
+### Python
+
+```
+cd data-analysis/programming-and-stats/level-1
+python cek_jawaban.py
+```
+
+### Data cleaning
+
+```
+cd data-analysis/data-cleaning-prep/level-1
+python _tools/cek_hasil.py salinan-01-penjualan.xlsx 01-penjualan-retail.xlsx
+```
+
 Semua kunci dihitung dengan rumus, bukan angka mati — kalau data diubah, kunci ikut menyesuaikan.
+Penilai memakai path relatif terhadap lokasi skripnya, jadi bisa dijalankan dari folder mana pun.
