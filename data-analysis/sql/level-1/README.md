@@ -84,12 +84,17 @@ Folder di bawah ini **mandiri**: dataset berbeda, 12 soal, penilai sendiri, dan 
 (`latihan/` + `pendukung/`). Tingkat kesulitannya sama dengan level-1 di atas, jadi bisa dikerjakan
 kapan saja tanpa mengubah `soal.md` di folder ini.
 
-| Paket | Tema | Tabel (di `pendukung/data/`) |
+| Paket | Tema | Tabel (di `paket-N/pendukung/data/`) |
 |---|---|---|
 | `paket-2/` | Funnel website per kanal | `trafik` (24), `kanal_master` (6) |
 | `paket-3/` | Repeat order pelanggan | `pesanan` (24), `pelanggan` (10), `ongkir` (5) |
 | `paket-4/` | Biaya iklan & CPL per platform | `iklan_harian` (24), `platform_master` (4) |
 | `paket-5/` | Penjualan produk & status stok | `penjualan_produk` (24), `produk` (12) |
+| `paket-6/` | Tiket dukungan pelanggan | `tiket` (24), `agen` (6) |
+| `paket-7/` | Kampanye email marketing | `kampanye_email` (24), `segmen_master` (4) |
+| `paket-8/` | Transaksi gerai toko offline | `transaksi_gerai` (24), `gerai` (7) |
+| `paket-9/` | Pengiriman & ongkos kirim | `pengiriman` (24), `kurir_master` (5) |
+| `paket-10/` | Invoice langganan berbayar | `invoice` (24), `paket_master` (5) |
 
 Cara pakai sama: masuk ke foldernya, lalu `unset LD_LIBRARY_PATH; python3 pendukung/cek_jawaban.py`.
 
