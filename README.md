@@ -1,6 +1,6 @@
 # learning-lab
 
-Dokumentasu Latihan pribadi dari pemula sampai mahir.
+Dokumentasi Latihan pribadi dari pemula sampai mahir.
 
 
 Repo: <https://github.com/fadlanadlana/learning-lab>
