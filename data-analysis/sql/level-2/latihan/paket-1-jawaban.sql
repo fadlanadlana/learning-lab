@@ -59,7 +59,7 @@ ORDER BY total_biaya DESC;
 SELECT region, id, revenue 
 FROM (SELECT region, id, revenue, ROW_NUMBER() OVER (PARTITION BY region ORDER BY revenue DESC) AS rn FROM penjualan) 
 WHERE rn = 1 
-ORDER BY region;;
+ORDER BY region;
 
 -- === SOAL 9 ===
 WITH cte_kumulatif AS (SELECT bulan, SUM(revenue) AS revenue FROM penjualan GROUP BY bulan)
