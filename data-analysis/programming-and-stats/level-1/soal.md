@@ -1,60 +1,99 @@
-# Soal Python Level 1
+# Level 1 · Dari satu tayangan sampai peringkat kampanye
 
-Semua fungsi ada di `jawaban.py`. Data dibaca dari `data/`.
+Kerjakan di [jawaban.py](jawaban.py). Semua angka rupiah tanpa simbol, semua rasio berupa
+pecahan (`0.02` berarti 2%). Jangan bulatkan hasil. Gunakan parameter fungsi, bukan angka tetap.
 
-Kolom `penjualan.csv`: id, tanggal, bulan, region, kanal, produk, qty, harga, diskon, revenue
-(`diskon` pecahan: 0.1 = 10%; `bulan` format `2026-08`).
+## A. Berapa hasil dari biaya iklan kita?
 
-Kolom `kampanye_iklan.csv`: tanggal, id_kampanye, nama_kampanye, kanal, impresi, klik, biaya,
-konversi, revenue.
+### 1. `ctr(klik, impresi)` · Pembagian dan `if`
 
-Kolom `lead.csv`: tanggal_masuk, id_lead, nama, kode_sumber, kota, status, nilai
-(kolom `nama` masih kotor: spasi ganda, huruf besar semua, spasi di ujung).
+Iklan yang tampil lebih sering punya lebih banyak peluang diklik. Agar adil, ukur proporsi
+klik per tayangan (**click-through rate**, CTR): klik dibagi impresi. Kembalikan angka.
+Jika impresi nol, kembalikan `None` karena belum ada kesempatan klik.
 
----
+Coba: `ctr(2, 100)` → `0.02`. Bedakan nol klik dari nol tayangan.
 
-### SOAL 1 — `baca_csv(path)`
-Baca file CSV menjadi `list` berisi `dict` per baris, dengan konversi tipe:
-kolom yang isinya angka bulat jadi `int`, angka desimal jadi `float`, sisanya `str`.
-Contoh: baris pertama `penjualan.csv` harus menjadi
-`{"id": 1, "tanggal": "2026-08-01", "bulan": "2026-08", "region": "Jawa Barat",
- "kanal": "Distributor", "produk": "PR-02 Kaos Polos", "qty": 21, "harga": 95000,
- "diskon": 0, "revenue": 1995000}` — perhatikan `id`, `qty`, `harga` bertipe `int`.
+### 2. `cpa(biaya, konversi)` · Memilih penyebut
 
-### SOAL 2 — `total_revenue(rows)`
-Jumlahkan kolom `revenue`. Keluaran: `int`.
+Tim ingin tahu biaya untuk memperoleh satu konversi (**cost per acquisition**, CPA).
+Kembalikan biaya dibagi jumlah konversi. Tanpa konversi, kembalikan `None`.
+Ingat: biaya nol dengan konversi positif berbeda dari tidak ada konversi.
 
-### SOAL 3 — `total_qty(rows)`
-Jumlahkan kolom `qty`. Keluaran: `int`.
+### 3. `baca_csv(path)` · Teks menjadi angka
 
-### SOAL 4 — `revenue_per_region(rows)`
-Keluaran: `dict` {nama region: total revenue}. Semua region harus muncul.
+Baca [kampanye_iklan.csv](data/kampanye_iklan.csv) dari `path` yang diberikan.
+Gunakan `csv.DictReader` dan UTF-8. Kembalikan **list berisi satu dict per baris**,
+tanpa baris judul, urutan asli. Pertahankan semua nama kolom.
 
-### SOAL 5 — `transaksi_terbesar(rows)`
-Keluaran: satu `dict` berisi baris dengan `revenue` terbesar.
+- Teks: `tanggal`, `id_kampanye`, `nama_kampanye`, `kanal`.
+- Bilangan bulat (`int`): `impresi`, `klik`, `biaya`, `konversi`, `revenue`.
 
-### SOAL 6 — `id_diskon_minimal(rows, batas)`
-Keluaran: `list` berisi `id` yang diskonnya >= `batas`, diurutkan menaik.
-Contoh: `id_diskon_minimal(rows, 0.1)`.
+Contoh cara membaca struktur: jika `contoh = [{"kanal": "Meta", "klik": 8}]`,
+maka `contoh[0]["kanal"]` mengambil nama kanal. Di bawah ini, `rows` selalu berbentuk
+seperti hasil pembacaan CSV iklan, tetapi bisa berupa sebagian data.
 
-### SOAL 7 — `rata_rata_diskon_kanal(rows, kanal)`
-Rata-rata kolom `diskon` untuk kanal tertentu. Keluaran: `float` (4 desimal).
-Contoh: `rata_rata_diskon_kanal(rows, "Marketplace")`.
+### 4. `total_revenue(rows)` · Akumulasi
 
-### SOAL 8 — `growth_bulanan(rows, bulan_awal, bulan_akhir)`
-Pertumbuhan revenue: (revenue bulan akhir - bulan awal) / revenue bulan awal.
-Keluaran: `float` (4 desimal). Contoh: `growth_bulanan(rows, "2026-09", "2026-10")`.
+Berapa pendapatan yang diatribusikan ke iklan? Kembalikan jumlah `revenue` seluruh baris,
+atau `0` untuk list kosong. Coba mulai dari variabel penampung dan perbarui di dalam `for`.
+Jangan kurangi biaya: yang ditanya pendapatan, bukan laba.
 
-### SOAL 9 — `produk_unik(rows)`
-Keluaran: `list` nama produk unik, diurutkan menaik (A-Z).
+## B. Apakah angka rata-rata mewakili hari biasa?
 
-### SOAL 10 — `top_produk(rows, n)`
-Keluaran: `list` berisi `tuple` (nama produk, total revenue), diurutkan dari terbesar,
-sebanyak `n`. Contoh: `top_produk(rows, 3)`.
+### 5. `klik_kanal(rows, kanal)` · Filter
 
-### SOAL 11 — `roas_total(kampanye)`
-Dari data kampanye iklan: total revenue dibagi total biaya. Keluaran: `float` (2 desimal).
+Kembalikan list angka `klik` dari kanal yang namanya sama persis dengan parameter `kanal`.
+Pertahankan urutan input, termasuk nilai berulang. Jika tidak ada, kembalikan `[]`.
+Petunjuk: gunakan `for`, `if`, dan `.append()`.
 
-### SOAL 12 — `bersihkan_nama(nama)`
-Rapikan nama: buang spasi di ujung, rapatkan spasi ganda, jadikan huruf besar di awal kata.
-`"  RINA  kartika "` → `"Rina Kartika"`.
+### 6. `pusat_klik(angka)` · Mean dan median
+
+Input berupa list klik tidak kosong, seperti hasil nomor 5. Kembalikan dict dengan kunci
+`mean` (jumlah dibagi banyaknya pengamatan) dan `median` (nilai tengah setelah diurutkan;
+jika genap, rata-rata dua nilai tengah). Boleh gunakan modul `statistics`.
+
+Coba dengan `[8, 9, 10, 90]`. Jika klik tertinggi naik lagi, ukuran mana yang lebih stabil?
+
+### 7. `sebaran_biaya(angka)` · Rentang
+
+Untuk list biaya iklan tidak kosong, kembalikan dict dengan kunci `min`, `max`, `range`.
+Rentang = nilai maksimum dikurangi minimum. Coba juga jika hanya ada satu hari.
+Dua kanal bisa punya biaya rata-rata sama tetapi rentang berbeda.
+
+### 8. `modus_status(leads)` · Frekuensi kategori
+
+Input berupa list dict dari [lead.csv](data/lead.csv). Status apa yang paling sering muncul?
+Kembalikan **list** semua nama `status` yang frekuensinya tertinggi, A–Z, tanpa duplikat.
+Jika seri, jangan hanya ambil yang muncul pertama. Petunjuk: `statistics.multimode` atau dict penghitung.
+
+## C. Kampanye mana yang menghasilkan konversi?
+
+### 9. `konversi_per_kanal(rows)` · Kelompok dan total
+
+Buat dict `{nama_kanal: total_konversi}` untuk setiap kanal dalam input. Baris baru dengan
+kanal yang sama menambah total sebelumnya. Untuk input kosong kembalikan `{}`.
+Ini setara dengan `GROUP BY kanal` dan `SUM(konversi)` di SQL.
+
+### 10. `ctr_total(rows)` · Rasio gabungan
+
+Kembalikan total klik dibagi total impresi. Jika total impresi nol, kembalikan `None`.
+Coba bandingkan dua hari: 2 klik dari 100 impresi dan 9 klik dari 900 impresi.
+Rata-rata sederhana dari CTR harian memberi bobot sama ke dua hari. Apakah itu cocok
+jika yang ingin diukur adalah peluang klik dari seluruh tayangan?
+
+### 11. `roas_total(rows)` · Efisiensi belanja
+
+Berapa rupiah pendapatan iklan untuk tiap rupiah biaya (**return on ad spend**, ROAS)?
+Kembalikan total `revenue` dibagi total `biaya`, atau `None` jika total biaya nol.
+ROAS adalah kelipatan, bukan persentase laba. Biaya produk belum diperhitungkan.
+
+### 12. `top_kampanye(rows, n)` · Agregasi dan urutan
+
+Tim kreatif ingin meninjau `n` kampanye dengan volume konversi tertinggi. Jumlahkan
+`konversi` per `id_kampanye`, lalu kembalikan **list tuple** `(id_kampanye, total_konversi)`.
+Urutkan total menurun; jika seri, ID A–Z. Ambil paling banyak `n` ID berbeda (`n` positif).
+
+Contoh bentuk, bukan data asli: `[("KM-X", 12), ("KM-Y", 8)]`.
+
+**Refleksi (tidak dinilai):** Jika manajer ingin menaikkan anggaran kampanye nomor satu,
+metrik mana yang ingin kamu periksa dulu selain jumlah konversi? Mengapa?

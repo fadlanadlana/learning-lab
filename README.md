@@ -23,9 +23,9 @@ learning-lab/
     │   └── selesai/                  # salinan hasil pengerjaan (bukti lulus)
     ├── data-cleaning-prep/           # membersihkan data kotor sebelum dianalisis
     │   └── level-1/                  # 5 dataset x ~2.500 baris + checklist 37 item
-    ├── programming-and-stats/        # Python untuk data + statistik dasar
-    │   ├── level-1/                  # 12 fungsi Python (stdlib, tanpa pandas)
-    │   └── stats/                    # statistik dasar untuk analisis
+    ├── programming-and-stats/        # Python & statistika untuk marketing
+    │   ├── level-1/                  # 12 soal: Python dasar, statistik deskriptif, KPI iklan
+    │   └── level-2/                  # 12 soal: pandas, sebaran, funnel, laporan kanal
     ├── bi-visualization/             # Power BI / Tableau / Looker Studio, chart & dashboard
     └── ai-assisted-workflows/        # memakai AI untuk eksplorasi data, drafting query, troubleshooting
 ```
@@ -37,7 +37,7 @@ learning-lab/
 | 1 | **sql/** | Querying, join, agregasi, CTE, window function | level-1 🟡 8/10 · level-2 ✅ 3/3 |
 | 2 | **spreadsheets/** | Eksplorasi cepat, PivotTable, lookup, persiapan data | level-1–3 ✅ semua lulus |
 | 3 | **data-cleaning-prep/** | Missing values, duplikat, outlier, format berantakan | dataset siap, belum dikerjakan |
-| 4 | **programming-and-stats/** | Python/pandas untuk analisis & otomasi + statistik dasar | level-1 ⬜ · stats ⬜ |
+| 4 | [**programming-and-stats/**](data-analysis/programming-and-stats/) | Python dan statistika untuk analisis marketing | level-1 ⬜ · level-2 ⬜ |
 | 5 | **bi-visualization/** | Chart jelas & dashboard interaktif | ⬜ belum ada materi |
 | 6 | **ai-assisted-workflows/** | AI untuk mempercepat eksplorasi & troubleshooting | ⬜ belum ada materi |
 
@@ -65,7 +65,8 @@ Angka di bawah berasal dari penilai otomatis, bukan perkiraan.
 | Spreadsheets level-2 | 3 workbook, 14 tugas/file | **42/42** |
 | Spreadsheets level-3 | dashboard PivotTable | **13/13** |
 | Spreadsheets level-3 | pembersihan data | **12/12** + tabel `DataBersih` |
-| Python level-1 | 12 fungsi | 0/12 — belum dikerjakan |
+| Python & statistika level-1 | 12 fungsi | belum dikerjakan |
+| Python & statistika level-2 | 12 fungsi | belum dikerjakan |
 | Data cleaning | 5 dataset | belum dikerjakan |
 
 **Yang sedang dikerjakan:** SQL level-1 paket-9 & paket-10.
@@ -101,12 +102,17 @@ python pendukung/cek_kerja.py latihan/level-3-dashboard-penjualan-pivot.xlsx
 python pendukung/cek_kerja.py latihan/level-3-pembersihan-data.xlsx
 ```
 
-### Python
+### Python & statistika marketing
+
+Baca `soal.md`, lalu isi `jawaban.py` di level yang sedang dikerjakan.
 
 ```
 cd data-analysis/programming-and-stats/level-1
+python cek_jawaban.py --detail 1
 python cek_jawaban.py
 ```
+
+Setelah 12/12, ikuti [panduan Level 2 (pandas)](data-analysis/programming-and-stats/level-2/).
 
 ### Data cleaning
 

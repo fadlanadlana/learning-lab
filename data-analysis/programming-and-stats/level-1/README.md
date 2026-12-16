@@ -1,36 +1,34 @@
-# python/level-1 — dasar Python untuk data
+# Level 1 · Membaca performa iklan dengan Python
 
-Jalur Python level 1 (pemula). Tanpa pandas — sengaja. Tujuannya menguasai dulu tipe data, list,
-dict, loop, dan fungsi memakai data CSV yang sama dengan latihan spreadsheet dan SQL. pandas masuk
-di level 2.
+Kamu membantu tim marketing mengevaluasi Google, Meta, dan TikTok. Targetnya:
+bisa mengolah baris CSV sendiri dan menjelaskan mengapa kanal dengan klik terbanyak
+belum tentu paling efisien. Gunakan Python 3.10+ tanpa pandas.
 
-## Isi folder
+## Pertama kali menulis fungsi?
 
-| File | Fungsi |
-|---|---|
-| `soal.md` | 12 soal + contoh keluaran yang diharapkan |
-| `jawaban.py` | **kamu isi fungsinya** (tiap fungsi punya docstring + contoh) |
-| `cek_jawaban.py` | penilai otomatis: memanggil fungsimu, bandingkan dengan kunci |
-| `data/*.csv` | `penjualan.csv` (60 baris), `kampanye_iklan.csv` (30), `lead.csv` (28), `master_sumber.csv` (4) |
+Contoh pemanasan, **bukan soal yang dinilai**: hitung sisa anggaran harian.
 
-## Cara mengerjakan
+```python
+def sisa_anggaran(batas, terpakai):
+    sisa = batas - terpakai
+    return sisa
 
-```
-cd data-analysis/programming-and-stats/level-1
-unset LD_LIBRARY_PATH        # hanya di Termux; di PC/Linux lewati
-python3 cek_jawaban.py
+print(sisa_anggaran(50000, 30000))
 ```
 
-Penilai menampilkan **KOSONG** (fungsi belum diisi / masih `raise NotImplementedError`), **BENAR**,
-atau **SALAH** per soal, lalu skor. Bandingkan angka: bilangan desimal dinilai dengan toleransi
-4 desimal, jadi pembulatan wajar tidak dihukum.
+`def` memberi nama fungsi. `batas` dan `terpakai` menerima input; baris menjorok empat
+spasi adalah isi fungsi. `return` mengirim hasil ke pemanggil. `print` hanya menampilkan
+hasil dan tidak menggantikan `return`.
 
-## Kriteria lulus
+1. Buka [soal.md](soal.md) dan [jawaban.py](jawaban.py) berdampingan. Mulai dari nomor 1.
+2. Di bawah deskripsi fungsi, ganti `raise NotImplementedError` dengan kodemu. Jangan ganti nama fungsi atau parameter.
+3. Simpan, lalu jalankan dari folder `level-1`:
 
-12/12 BENAR. 10-11 benar = lulus bersyarat.
+```sh
+python cek_jawaban.py --detail 1
+python cek_jawaban.py
+```
 
-## Catatan
-
-- Jangan mengubah `cek_jawaban.py`; nilai datang dari kunci di dalamnya.
-- Setiap fungsi boleh kamu tambahkan fungsi bantu sendiri di `jawaban.py`.
-- Setelah lulus, lanjut ke `python/level-2` (pandas: baca CSV, groupby, merge, dan otomasi laporan).
+Kerjakan satu blok per sesi. Jika salah, coba dulu contoh kecil di soal dan perhatikan tipe
+hasilnya. Penilai menyediakan data untuk nomor berikutnya walau pembaca CSV belum selesai.
+Setelah **12/12**, lanjut ke [Level 2](../level-2/).

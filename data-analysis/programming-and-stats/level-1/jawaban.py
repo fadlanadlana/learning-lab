@@ -1,70 +1,65 @@
-"""Jawaban Python Level 1 — isi fungsi di bawah ini.
-
-Cara pakai:
-    cd python/level-1
-    unset LD_LIBRARY_PATH      # hanya di Termux
-    python3 cek_jawaban.py
-
-Selama sebuah fungsi masih berisi `raise NotImplementedError`, penilai menandainya KOSONG.
-Kamu boleh menambah fungsi bantu sendiri di file ini.
+"""Level 1 | Marketing. Baca soal.md, lalu ganti tiap raise dengan pekerjaanmu.
+Cek satu fungsi: python cek_jawaban.py --detail 1 (dari folder level ini).
 """
+import csv
+import statistics
+
+
+def ctr(klik, impresi):
+    """1. CTR satu iklan sebagai pecahan; None jika tidak ada impresi."""
+    raise NotImplementedError
+
+
+def cpa(biaya, konversi):
+    """2. Biaya per konversi dalam rupiah; None jika tidak ada konversi."""
+    raise NotImplementedError
 
 
 def baca_csv(path):
-    """SOAL 1: baca CSV -> list of dict, angka bulat jadi int, angka desimal jadi float."""
+    """3. Baca kampanye menjadi list berisi dict; ubah lima kolom metrik menjadi int."""
     raise NotImplementedError
 
 
 def total_revenue(rows):
-    """SOAL 2: jumlahkan kolom revenue. -> int"""
+    """4. Jumlahkan revenue iklan, termasuk baris bernilai nol."""
     raise NotImplementedError
 
 
-def total_qty(rows):
-    """SOAL 3: jumlahkan kolom qty. -> int"""
+def klik_kanal(rows, kanal):
+    """5. List klik untuk kanal yang diminta, sesuai urutan input."""
     raise NotImplementedError
 
 
-def revenue_per_region(rows):
-    """SOAL 4: dict {region: total revenue}."""
+def pusat_klik(angka):
+    """6. Dict dengan kunci mean dan median."""
     raise NotImplementedError
 
 
-def transaksi_terbesar(rows):
-    """SOAL 5: dict baris dengan revenue terbesar."""
+def sebaran_biaya(angka):
+    """7. Dict dengan kunci min, max, range."""
     raise NotImplementedError
 
 
-def id_diskon_minimal(rows, batas):
-    """SOAL 6: list id dengan diskon >= batas, urut menaik."""
+def modus_status(leads):
+    """8. List semua status lead dengan frekuensi tertinggi, urut A-Z."""
     raise NotImplementedError
 
 
-def rata_rata_diskon_kanal(rows, kanal):
-    """SOAL 7: rata-rata diskon untuk satu kanal. -> float 4 desimal"""
+def konversi_per_kanal(rows):
+    """9. Dict kanal ke total konversi."""
     raise NotImplementedError
 
 
-def growth_bulanan(rows, bulan_awal, bulan_akhir):
-    """SOAL 8: (revenue akhir - awal) / revenue awal. -> float 4 desimal"""
+def ctr_total(rows):
+    """10. CTR gabungan; None jika total impresi nol."""
     raise NotImplementedError
 
 
-def produk_unik(rows):
-    """SOAL 9: list nama produk unik, urut menaik."""
+def roas_total(rows):
+    """11. ROAS gabungan; None jika total biaya nol."""
     raise NotImplementedError
 
 
-def top_produk(rows, n):
-    """SOAL 10: list of tuple (produk, total revenue) terbesar, sebanyak n."""
-    raise NotImplementedError
-
-
-def roas_total(kampanye):
-    """SOAL 11: total revenue / total biaya dari data kampanye. -> float 2 desimal"""
-    raise NotImplementedError
-
-
-def bersihkan_nama(nama):
-    """SOAL 12: rapikan spasi + huruf besar di awal kata. -> str"""
+def top_kampanye(rows, n):
+    """12. List tuple (id_kampanye, total konversi), ambil n teratas."""
     raise NotImplementedError
